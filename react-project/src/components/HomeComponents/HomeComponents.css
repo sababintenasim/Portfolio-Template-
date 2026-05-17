@@ -1,0 +1,411 @@
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:Arial, sans-serif;
+}
+
+body{
+  background:#000;
+  color:#fff;
+}
+
+/* NAVBAR */
+.navbar{
+  display:flex;
+  justify-content:space-between;
+  padding:20px 50px;
+}
+
+.navbar a{
+  color:#fff;
+  margin-left:20px;
+  text-decoration:none;
+}
+
+/* HERO */
+.hero{
+  height:90vh;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding: 0 8%;
+}
+
+.hero-left {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+}
+
+.hero-left img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 20px;
+  box-shadow: 0 0 50px rgba(0, 240, 255, 0.3);
+}
+
+.hero-right {
+  flex: 1;
+  text-align: left;
+  padding-left: 50px;
+}
+
+.hero h1{
+  font-size:80px;
+}
+
+.hero p{
+  opacity:0.7;
+}
+
+/* PORTFOLIO */
+.portfolio{
+  padding:80px 50px;
+}
+
+.portfolio-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  gap:20px;
+}
+
+.item{
+  height:220px;
+  background:#222;
+  border-radius:10px;
+}
+
+/* BRANDS */
+.brands{
+  display:flex;
+  justify-content:center;
+  gap:40px;
+  padding:40px;
+  opacity:0.6;
+}
+
+/* ABOUT */
+.about{
+  padding:80px 50px;
+}
+
+.about-title {
+  font-size: 3rem;
+  font-weight: 700;
+  margin-bottom: 20px;
+  color: #fff;
+  position: relative;
+}
+
+.about-title::after {
+  content: '';
+  position: absolute;
+  bottom: -10px;
+  left: 0;
+  width: 60px;
+  height: 4px;
+  background: linear-gradient(90deg, #e63946, #ff6b6b);
+  border-radius: 2px;
+}
+
+.about-box{
+  display:flex;
+  gap:40px;
+  align-items:center;
+}
+
+.about-img{
+  width:400px;
+  height:480px;
+  background:#222;
+  border-radius:10px;
+}
+
+.about button{
+  padding:10px 30px;
+  background:#e63946;
+  color:#fff;
+  border:none;
+  margin-top:15px;
+}
+
+/* SERVICES */
+.services{
+  padding:80px 50px;
+  text-align:center;
+}
+
+.service-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+  gap:30px;
+  margin-top:40px;
+}
+
+.service{
+  background:#111;
+  padding:30px;
+  border-radius:10px;
+}
+
+/* SKILLS */
+.skills{
+  padding:80px 50px;
+}
+
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+  .skills-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.skill{
+  display:flex;
+  justify-content:space-between;
+  margin:15px 0;
+}
+
+/* TESTIMONIAL */
+.testimonial{
+  padding:80px;
+  text-align:center;
+  background:#111;
+}
+
+/* BLOG */
+.blog{
+  padding:80px 50px;
+}
+
+.blog-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  gap:20px;
+}
+
+.blog-card{
+  height:200px;
+  background:#222;
+  border-radius:10px;
+}
+
+/* CONTACT */
+.contact{
+  padding:80px 50px;
+  text-align:center;
+}
+
+footer{
+  padding:20px;
+  text-align:center;
+  opacity:0.5;
+}
+/* PAGE LOAD */
+body {
+  opacity: 0;
+  transition: opacity 1s ease;
+}
+body.loaded {
+  opacity: 1;
+}
+
+/* FADE EFFECTS */
+.fade-up {
+  animation: fadeUp 1s ease forwards;
+}
+.fade-down {
+  animation: fadeDown 1s ease forwards;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeDown {
+  from { opacity: 0; transform: translateY(-30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* HERO TEXT */
+.reveal-text {
+  background: linear-gradient(90deg,#fff,#888,#fff);
+  -webkit-background-clip: text;
+  color: transparent;
+  animation: shimmer 3s infinite;
+}
+
+@keyframes shimmer {
+  0% { background-position: 0%; }
+  100% { background-position: 200%; }
+}
+
+/* PORTFOLIO */
+.hover-glow {
+  transition: transform .4s ease, box-shadow .4s ease;
+}
+.hover-glow:hover {
+  transform: translateY(-10px) scale(1.03);
+  box-shadow: 0 20px 40px rgba(255,255,255,0.1);
+}
+
+/* FLOATING IMAGE */
+.float {
+  animation: float 4s ease-in-out infinite;
+}
+@keyframes float {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-15px); }
+}
+
+/* SERVICE CARDS */
+.card-float {
+  transition: transform .4s ease, background .4s ease;
+}
+.card-float:hover {
+  transform: translateY(-12px);
+  background: linear-gradient(145deg,#111,#1a1a1a);
+}
+
+/* BUTTON */
+.btn-glow {
+  background:#e63946;
+  border:none;
+  padding:12px 30px;
+  color:#fff;
+  border-radius:30px;
+  box-shadow: 0 0 20px rgba(230,57,70,.6);
+  transition:.4s;
+}
+.btn-glow:hover {
+  box-shadow: 0 0 40px rgba(230,57,70,1);
+}
+
+/* SKILLS */
+.progress {
+  background:#222;
+  height:8px;
+  border-radius:10px;
+  overflow:hidden;
+}
+.progress div {
+  height:100%;
+  background:#e63946;
+  animation: grow 2s ease;
+}
+@keyframes grow {
+  from { width:0; }
+}
+
+/* BRANDS */
+.brand-hover {
+  transition: .4s;
+}
+.brand-hover:hover {
+  letter-spacing: 2px;
+  color:#e63946;
+}
+.item img,
+.blog-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 16px;
+}
+
+.blog-card {
+  overflow: hidden;
+}
+
+.blog-content {
+  padding: 16px;
+}
+/* PORTFOLIO CARD IMAGE FIT */
+.portfolio-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 24px;
+}
+
+.item {
+  height: 280px;
+  border-radius: 18px;
+  overflow: hidden;
+  position: relative;
+}
+
+.item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;   /* 🔥 fills card nicely */
+  display: block;
+}
+/* BLOG CARD IMAGE FIT */
+.blog-card {
+  border-radius: 18px;
+  overflow: hidden;
+}
+
+.blog-card img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  display: block;
+}
+/* ABOUT IMAGE BACKGROUND FIX */
+.about-img {
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+/* OPTIONAL — Hover Zoom Effect (Looks Pro) */
+.item img,
+.blog-card img {
+  transition: transform 0.5s ease;
+}
+
+.item:hover img,
+.blog-card:hover img {
+  transform: scale(1.08);
+}
+
+.portfolio-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 40px;
+  max-width: 1100px;
+  margin: auto;
+}
+
+.item {
+  height: 420px;   /* BIG cards */
+  border-radius: 22px;
+  overflow: hidden;
+  position: relative;
+}
+
+.item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;   /* perfect fit */
+  display: block;
+}
+@media (max-width: 768px) {
+  .portfolio-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .item {
+    height: 320px;
+  }
+}
+
+
